@@ -35,3 +35,10 @@ output.json
 #NDK
 obj/
 .externalNativeBuild
+
+.kotlin/
+evidencias/
+*.local.properties
+google-services.json
+secrets.properties
+.env*
