@@ -3,19 +3,15 @@ package com.bpareja.pomodorotec.pomodoro
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.bpareja.pomodorotec.MainActivity
-import com.bpareja.pomodorotec.R
 
 class PomodoroNotificationWorker(context: Context, params: WorkerParameters) :
     Worker(context, params) {
@@ -33,21 +29,7 @@ class PomodoroNotificationWorker(context: Context, params: WorkerParameters) :
         ) return Result.success(workDataOf("posted" to false))
 
         createChannel(context)
-        val intent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP
-        }
-        val openApp = PendingIntent.getActivity(
-            context, 0, intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        val notification = NotificationCompat.Builder(context, MainActivity.CHANNEL_ID)
-            .setSmallIcon(R.drawable.baseline_center_focus_strong_24)
-            .setContentTitle(inputData.getString("title"))
-            .setContentText(inputData.getString("message"))
-            .setContentIntent(openApp)
-            .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .build()
+        val notification = PomodoroNotificationFactory.build(context, inputData)
         NotificationManagerCompat.from(context).notify(MainActivity.NOTIFICATION_ID, notification)
         return Result.success(workDataOf("posted" to true))
     }
