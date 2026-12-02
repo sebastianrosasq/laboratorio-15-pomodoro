@@ -8,6 +8,10 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.safeDrawingPadding
+import com.bpareja.pomodorotec.BuildConfig
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.background
@@ -57,116 +61,65 @@ import kotlin.math.sin
 
 @Composable
 fun PomodoroScreen(viewModel: PomodoroViewModel = viewModel()) {
-    // Estados observables que controlan la UI
-    val timeLeft by viewModel.timeLeft.observeAsState("25:00")        // Tiempo restante mostrado
-    val isRunning by viewModel.isRunning.observeAsState(false)        // Estado del timer (corriendo/pausado)
-    val currentPhase by viewModel.currentPhase.observeAsState(Phase.FOCUS) // Fase actual (FOCUS/BREAK)
-    val isSkipBreakButtonVisible by viewModel.isSkipBreakButtonVisible.observeAsState(false) // Visibilidad del botón saltar
-    var isDarkTheme by remember { mutableStateOf(false) }             // Control del tema oscuro
-    val progress by viewModel.progress.observeAsState(0f)             // Progreso de la barra (0f a 1f)
+    val timeLeft by viewModel.timeLeft.observeAsState("25:00")
+    val isRunning by viewModel.isRunning.observeAsState(false)
+    val currentPhase by viewModel.currentPhase.observeAsState(Phase.FOCUS)
+    val progress by viewModel.progress.observeAsState(0f)
+    val demoMode by viewModel.demoMode.observeAsState(false)
+    var isDarkTheme by remember { mutableStateOf(false) }
 
-    // Contenedor principal con tema
     PomodoroTecTheme(darkTheme = isDarkTheme) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .padding(16.dp)
+        Column(
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+                .safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // Switch de tema oscuro en la esquina superior derecha
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Modo oscuro",
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.padding(end = 8.dp),
-                    fontSize = 14.sp
-                )
-                Switch(
-                    checked = isDarkTheme,
-                    onCheckedChange = { isDarkTheme = it },
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = MaterialTheme.colorScheme.primary,
-                        checkedTrackColor = MaterialTheme.colorScheme.primaryContainer,
-                        uncheckedThumbColor = MaterialTheme.colorScheme.onBackground,
-                        uncheckedTrackColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
-                )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("Modo oscuro", color = MaterialTheme.colorScheme.onBackground)
+                Switch(checked = isDarkTheme, onCheckedChange = { isDarkTheme = it })
             }
-            // Contenido principal centrado
-            Column(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(bottom = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                // Pomodoro image
-                Image(
-                    painter = painterResource(id = R.drawable.pomodoro),
-                    contentDescription = "Imagen de Pomodoro",
-                    modifier = Modifier
-                        .size(120.dp)
-                        .padding(bottom = 16.dp)
-                )
+            if (BuildConfig.DEBUG) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Prueba rápida · 20 s / 12 s", color = MaterialTheme.colorScheme.onBackground)
+                    Switch(checked = demoMode, enabled = !isRunning,
+                        onCheckedChange = viewModel::setDemoMode)
+                }
+            }
+            Image(painterResource(R.drawable.pomodoro), "Pomodoro", Modifier.size(72.dp))
+            Text("Método Pomodoro", fontSize = 28.sp, fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground)
+            Text(
+                if (demoMode) "Demostración: 20 segundos de concentración y 12 de descanso."
+                else "25 minutos de concentración y 5 minutos de descanso.",
+                textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(if (currentPhase == Phase.FOCUS) "Tiempo de concentración" else "Tiempo de descanso",
+                fontSize = 21.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+            Text(timeLeft, fontSize = 48.sp, fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground)
+            CustomProgressBar(progress)
+            Text("${(progress * 100).toInt()}%", color = MaterialTheme.colorScheme.onBackground)
+            AnimatedWave(if (currentPhase == Phase.FOCUS) Color(0xFFB22222) else Color(0xFF2E8B57),
+                Modifier.fillMaxWidth().height(32.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = {
+                    if (isRunning) viewModel.pauseTimer()
+                    else if (progress > 0f) viewModel.startTimer()
+                    else viewModel.startFocusSession()
+                }) { Text(if (isRunning) "Pausar" else if (progress > 0f) "Reanudar" else "Iniciar") }
+                Button(onClick = viewModel::resetTimer) { Text("Reiniciar") }
+            }
+            if (currentPhase == Phase.BREAK) {
+                Button(onClick = { PomodoroViewModel.skipBreak() }) { Text("Saltar descanso") }
+            }
+        }
+    }
+}
 
-                // Title y resto del contenido con colores del tema
-                Text(
-                    text = "Método Pomodoro",
-                    fontSize = 30.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "Alterna intervalos de 25 minutos de concentración y 5 minutos de descanso para mejorar tu productividad.",
-                    fontSize = 16.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 20.dp)
-                )
-
-                Spacer(modifier = Modifier.height(32.dp))
-                // Indicador de fase actual
-                Text(
-                    text = when (currentPhase) {
-                        Phase.FOCUS -> "Tiempo de concentración"
-                        Phase.BREAK -> "Tiempo de descanso"
-                    },
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-                // Timer grande
-                Text(
-                    text = timeLeft,
-                    fontSize = 48.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Contenedor con padding y sombra para la barra de progreso
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = 24.dp)
-                        .shadow(
-                            elevation = 4.dp,
-                            shape = RoundedCornerShape(12.dp)
-                        )
-                ) {
-                    // Barra de progreso personalizada
+// Barra de progreso personalizada
                     CustomProgressBar(
                         progress = progress,
                         modifier = Modifier
