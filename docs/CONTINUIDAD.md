@@ -22,4 +22,8 @@ La guía pide una explicación personal de las notificaciones (No IA). Preparar 
 
 ## Estado
 
-Lectura y fork completados. Implementación, compilación, emulador, capturas y entrega pendientes.
+Implementación y comprobación del módulo app completadas. La última compilación con lint pasó con 0 errores, 73 advertencias y 2 sugerencias. Se conservaron base-docente y guiada; la versión final está en codex/lab15, publicada en el fork del alumno con dos videos y una galería Pages. No hubo push a main ni PR al repositorio docente.
+
+Se guardaron 20 capturas de emulador. Se observaron las tres notificaciones de fase, pausa estable, reanudación sin reinicio al abrir el aviso y detención con retirada de la notificación y contador estable. Las pruebas usan el modo visible de 20/12 segundos. Ver docs/EVIDENCIAS.md y docs/TAREAS.md para alcance y límites.
+
+Siguiente paso: el alumno abre Android Studio y envía las capturas indicadas en docs/CAPTURAS.md. Después completar Word/PDF sobre la guía original y verificar todas las páginas y enlaces. Grupo sigue siendo un dato no proporcionado; no inventarlo. La sección de explicación personal solicitada por la guía se prepara como apoyo para revisión del alumno, sin afirmar autoría sin asistencia. No se necesitan más capturas de emulador salvo que se detecte un fallo nuevo.

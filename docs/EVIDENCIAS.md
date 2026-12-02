@@ -8,9 +8,15 @@
 - La prueba rápida se activa explícitamente en debug y muestra 20 segundos de concentración y 12 de descanso. Las evidencias de transición usan esos tiempos; no acreditan una espera real de 25/5 minutos.
 - Se observaron Inicio de concentración, Concentración terminada y Descanso terminado en el emulador Lab67_Check. Se guardó el video 01_notificaciones_guiadas.mp4 y sus capturas en evidencias/emulador.
 
+## Versión personalizada comprobada
+
+El contador permaneció en 00:18 en dos capturas separadas mientras estaba pausado. Reanudar desde la notificación lo llevó a 00:13 al volver a la aplicación, sin reiniciar la sesión. Se observaron la notificación expandida, el icono y color personalizados y los cambios de fase. Detener retiró el aviso y dejó 00:20 / 0% estable en dos capturas. El modo corto sigue identificado como prueba.
+
+Se guardaron 20 capturas del emulador y dos videos, y se publicaron en el fork del alumno. No hay capturas ni videos de Codex en estas evidencias.
+
 ## Por completar
 
-Comprobación de los botones personalizados, captura y video de esa versión, capturas del código tomadas por el alumno y Word/PDF con enlaces públicos.
+Capturas del código tomadas por el alumno y Word/PDF con enlaces públicos.
 
 ## Límites que deben conservarse en el informe
 

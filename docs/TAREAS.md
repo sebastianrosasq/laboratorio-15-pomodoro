@@ -14,4 +14,8 @@ Compilación inicial: BUILD SUCCESSFUL en 5 min 33 s. Versión guiada: BUILD SUC
 
 En el emulador Lab67_Check se observaron los tres avisos de fase con intervalos cortos identificados, la pausa estable en 00:18 en dos capturas y la reanudación a 00:13 sin reiniciar la sesión al abrir la notificación. Se grabaron dos videos. Los resultados no acreditan funcionamiento después de matar el proceso ni temporización exacta con el dispositivo dormido.
 
-Pendientes del cierre actual: comprobar Detener, recibir capturas del código y completar Word/PDF sobre la guía del profesor. Los puntos adicionales no tienen tareas disponibles en la hoja consultada; no se envió un PR al docente.
+También se comprobó Detener desde la notificación: desapareció el aviso y el contador quedó estable en 00:20 / 0% en dos capturas. Se publicaron codex/lab15, los tags base-docente/guiada y los dos videos en el fork del alumno; GitHub Pages fue activado. No se hizo push a main ni PR al docente.
+
+Se añadió un criterio de JVM 17 para el daemon de Gradle, evitando que la versión de JBR usada por el IDE cambie la compatibilidad del proyecto.
+
+Pendientes del cierre actual: recibir capturas del código y completar Word/PDF sobre la guía del profesor. Los puntos adicionales no tienen tareas disponibles en la hoja consultada.
