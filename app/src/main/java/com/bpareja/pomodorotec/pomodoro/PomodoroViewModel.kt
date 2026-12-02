@@ -106,10 +106,17 @@ class PomodoroViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun pauseTimer() {
+        if (_isRunning.value != true) return
         timer?.cancel()
         _isRunning.value = false
         updateWidgetData()
         showNotification("Sesión en pausa", "Puedes reanudar cuando estés listo.", paused = true)
+    }
+
+    fun resumeTimer() {
+        if (_isRunning.value == true) return
+        startTimer()
+        showNotification("Sesión reanudada", "Continúa desde el tiempo que quedaba.")
     }
 
     fun resetTimer() {

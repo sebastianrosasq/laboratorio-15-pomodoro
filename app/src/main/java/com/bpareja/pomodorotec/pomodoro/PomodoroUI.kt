@@ -107,7 +107,7 @@ fun PomodoroScreen(viewModel: PomodoroViewModel = viewModel()) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = {
                     if (isRunning) viewModel.pauseTimer()
-                    else if (progress > 0f) viewModel.startTimer()
+                    else if (progress > 0f) viewModel.resumeTimer()
                     else viewModel.startFocusSession()
                 }) { Text(if (isRunning) "Pausar" else if (progress > 0f) "Reanudar" else "Iniciar") }
                 Button(onClick = viewModel::resetTimer) { Text("Reiniciar") }

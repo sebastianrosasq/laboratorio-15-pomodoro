@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.bpareja.pomodorotec">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Permisos necesarios -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -50,7 +49,7 @@
         <!-- Receptor para acciones personalizadas -->
         <receiver
             android:name=".PomodoroReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="PAUSE_TIMER" />
                 <action android:name="RESUME_TIMER" />
