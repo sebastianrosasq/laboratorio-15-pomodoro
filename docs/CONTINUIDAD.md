@@ -27,3 +27,7 @@ Implementación y comprobación del módulo app completadas. La última compilac
 Se guardaron 20 capturas de emulador. Se observaron las tres notificaciones de fase, pausa estable, reanudación sin reinicio al abrir el aviso y detención con retirada de la notificación y contador estable. Las pruebas usan el modo visible de 20/12 segundos. Ver docs/EVIDENCIAS.md y docs/TAREAS.md para alcance y límites.
 
 Siguiente paso: el alumno abre Android Studio y envía las capturas indicadas en docs/CAPTURAS.md. Después completar Word/PDF sobre la guía original y verificar todas las páginas y enlaces. Grupo sigue siendo un dato no proporcionado; no inventarlo. La sección de explicación personal solicitada por la guía se prepara como apoyo para revisión del alumno, sin afirmar autoría sin asistencia. No se necesitan más capturas de emulador salvo que se detecte un fallo nuevo.
+
+## Corrección de sincronización del IDE
+La apertura del alumno reveló que la detección del daemon JDK 17 desde JBR no encontraba la instalación local. Se retira gradle-daemon-jvm.properties y se configura el IDE mediante GRADLE_LOCAL_JAVA_HOME y .gradle/config.properties, ambos locales/ignorados, apuntando al JDK 17 instalado. El repositorio sigue exigiendo JDK 17 sin publicar rutas personales. Se comprueba sincronización antes de retomar capturas.
+

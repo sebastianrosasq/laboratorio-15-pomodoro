@@ -42,3 +42,6 @@ evidencias/
 google-services.json
 secrets.properties
 .env*
+
+# Registros locales de comprobación
+sync-check.log

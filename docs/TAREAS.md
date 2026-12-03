@@ -19,3 +19,6 @@ También se comprobó Detener desde la notificación: desapareció el aviso y el
 Se añadió un criterio de JVM 17 para el daemon de Gradle, evitando que la versión de JBR usada por el IDE cambie la compatibilidad del proyecto.
 
 Pendientes del cierre actual: recibir capturas del código y completar Word/PDF sobre la guía del profesor. Los puntos adicionales no tienen tareas disponibles en la hoja consultada.
+
+Corrección posterior: la detección automática de JVM falló en la apertura real del IDE. Se retiró ese criterio del repositorio y se configuró GRADLE_LOCAL_JAVA_HOME con el JDK 17 instalado en los archivos ignorados del equipo. :app:help --offline pasó (BUILD SUCCESSFUL, 52 s); los ajustes del IDE muestran Microsoft OpenJDK 17.0.20. La sincronización real queda en comprobación.
+
